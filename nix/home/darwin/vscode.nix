@@ -171,7 +171,6 @@
       ms-vscode-remote.remote-containers
 
       # Testing and collaboration
-      ms-playwright.playwright
       ms-vsliveshare.vsliveshare
     ];
   };
