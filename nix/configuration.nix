@@ -445,6 +445,9 @@ in
       # a real package later instead of package = null.
       # `brew uninstall --cask ghostty@tip` once this one is in and working.
       "google-chrome"
+      # Automation-only browser for chrome-devtools-axi (CHROME_DEVTOOLS_AXI_CHANNEL
+      # in nix/home/shared/shell.nix). Keeps headless Chrome off the stable bundle.
+      "google-chrome@canary"
       "hammerspoon"                # its config is already linked in nix/home
       "imageoptim"
       # Likely deployed by Intune. Declaring it may fight the MDM channel; if

@@ -105,6 +105,14 @@
       KEYTIMEOUT = "1";
       CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1";
 
+      # chrome-devtools-axi's bridge runs headless Chrome from a detached daemon
+      # that outlives the agent session. On macOS that headless process
+      # registers with LaunchServices as com.google.Chrome, so clicking Chrome
+      # in the Dock activates the windowless headless instance and Chrome looks
+      # like it failed to open. Canary is a separate bundle ID, so automation
+      # never squats on the everyday browser. Cask is in nix/configuration.nix.
+      CHROME_DEVTOOLS_AXI_CHANNEL = "canary";
+
       # npm's default global prefix is the nodejs store path, which is
       # read-only, so `npm install -g` fails there. ~/.local/bin is already
       # on PATH and holds the agent CLIs (gh-axi, tasks-axi, quota-axi, ...).
