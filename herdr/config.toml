@@ -55,6 +55,7 @@ rename_tab = "prefix+comma"
 
 [ui]
 status_indicators = "symbols"
+sidebar_width = 45
 
 # Marks a LOCAL herdr session, shown at the right of the tab row. The matching
 # entries for the two remotes live ON THOSE SERVERS, in their own config.toml,
@@ -74,16 +75,25 @@ tab_bar_right = [
   { type = "text", text = "● LOCAL" },
 ]
 
+
 # clauth herdr plugin: `$clauth` renders the account each Claude Code pane
 # burns. Sidebar settings are client-local, so this also has to live here.
+[ui.sidebar.spaces]
+rows = [["state_icon", "workspace"], ["git_status"]]
+
+[ui.sidebar.agents]
+rows = [["state_icon", "workspace", "agent"]]
+
 [ui.sidebar.agents.rows_by_agent]
-claude = [["state_icon", "workspace", "tab"], ["terminal_title_stripped"], ["agent", "$clauth", "$clauth_delegate"]]
+claude = [["state_icon", "workspace", "$clauth", "$clauth_delegate"]]
 
 [ui.sound]
 enabled = true
+done_path="/Users/jose/SynologyDrive/MyDrive/CustomSounds/agent_done.mp3"
+request_path="/Users/jose/SynologyDrive/MyDrive/CustomSounds/agent_request.mp3"
 
 [ui.toast]
-delivery = "system"
+delivery = "herdr"
 
 # experimental.allow_nested is deliberately left at its default of false.
 # It would let herdr launch from inside a herdr-managed pane, which sounds
