@@ -230,6 +230,14 @@
       # Server keybindings because a client-side plugin_action binding never
       # reaches a plugin on the host. See docs/herdr.md.
       hw = "herdr --remote fm@fm-work-aws --remote-keybindings server";
+      # homelab is behind Tailscale SSH check mode, which prints a login URL
+      # on connect. herdr's TUI paints over it, so the attach looks hung. A
+      # throwaway `ssh ... true` first shows the URL in the plain terminal and
+      # blocks until approved; the approval lasts the tailnet's check period,
+      # so herdr's own connection then goes straight through. `command ssh`
+      # skips Ghostty's ssh-terminfo wrapper, whose hidden terminfo-install
+      # connection would otherwise swallow the URL and hang.
+      hp = "command ssh fmpersonal@homelab true && herdr --remote fmpersonal@homelab --remote-keybindings server";
     };
 
     # The platform files hang more content off these two anchors: darwin/extras.nix
